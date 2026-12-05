@@ -15,10 +15,25 @@ ENTRY = (
 )
 
 
+def validate(text: str) -> None:
+    """Check the entry against the gate: exactly 4 lines, <=120 words, <=800 chars."""
+    lines = text.splitlines()
+    assert len(lines) == 4, f"entry must be exactly 4 lines, got {len(lines)}"
+    assert len(text) <= 800, f"entry must be <=800 chars, got {len(text)}"
+    assert len(text.split()) <= 120, f"entry must be <=120 words, got {len(text.split())}"
+    assert text.strip(), "entry must not be only white space"
+
+
 def main() -> None:
+    validate(ENTRY)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(ENTRY)
+    print(
+        f"wrote /output/entry.txt "
+        f"({len(ENTRY.splitlines())} lines, "
+        f"{len(ENTRY.split())} words, {len(ENTRY)} chars)"
+    )
 
 
 if __name__ == "__main__":
