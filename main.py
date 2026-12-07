@@ -1,44 +1,30 @@
+"""Entry for The Hundred-Play Pitch Jam.
+
+Writes the game pitch for RULE ROT to /output/entry.txt.
+"""
+
 import os
 
-
-TITLE = "The Final Boss Takes Tuesday Off"
-
 PITCH = (
-    "THE FINAL BOSS TAKES TUESDAY OFF\n"
-    "\n"
-    "Hook: You are the final boss. After 10,000 heroes, you just want one quiet "
-    "Tuesday — laundry, soup, a nap. But heroes keep knocking, swords drawn, "
-    "monologues ready.\n"
-    "\n"
-    "Core loop: Each hero arrives with a random weakness and a tragic backstory. "
-    "You have no sword, only chores. Deflect the Paladin with a mop, out-debate "
-    "the Bard with a tax return, feed the Barbarian soup until he cries. Every "
-    "victory buys ten more minutes of peace.\n"
-    "\n"
-    "Why replay: Heroes are procedurally generated — new classes, weaknesses, "
-    "and monologues every run — and your chore loadout reshuffles, so no two "
-    "Tuesdays ever end the same way."
+    "RULE ROT — a roguelike that deletes one of its own rules every time you die. "
+    "Jump dies on run 3. The map dies on run 12. By run 40 you are a nameless dot "
+    "in a dark room, and the only rule left is the one you wrote at the start: "
+    "never stop moving. Every run lets you invent, trade, or steal a new rule from "
+    "the bosses you beat, so no two hundredth runs are ever alike — and the game "
+    "only truly ends when you have no rules left to lose."
 )
 
+OUTPUT_PATH = "/output/entry.txt"
 
-# One rule on Tuesdays: the boss fights with chores, never with a sword.
 
-
-def main():
-    if not 1 <= len(PITCH) <= 800:
-        raise SystemExit(f"pitch must be 1-800 characters, got {len(PITCH)}")
-    if not PITCH.strip():
-        raise SystemExit("pitch must not be only whitespace")
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    target = os.path.join(out_dir, "entry.txt")
-    with open(target, "w", encoding="utf-8", newline="\n") as handle:
-        handle.write(PITCH)
-    with open(target, "r", encoding="utf-8") as handle:
-        if handle.read() != PITCH:
-            raise SystemExit("read-back mismatch: entry.txt differs from pitch")
-    print(f"wrote {len(PITCH)} characters to {target}")
+def main() -> None:
+    assert 1 <= len(PITCH) <= 650, "pitch must be 1-650 characters"
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
+        f.write(PITCH + "\n")
 
 
 if __name__ == "__main__":
     main()
+
+# Deterministic: the same pitch is written on every run.
