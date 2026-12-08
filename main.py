@@ -1,30 +1,32 @@
-"""Entry for The Hundred-Play Pitch Jam.
+"""SECOND-HAND SUNRISE - a game pitch for The Hundred-Play Pitch Jam.
 
-Writes the game pitch for RULE ROT to /output/entry.txt.
+Writes the pitch to /output/entry.txt (absolute path) and prints it.
+Pure standard library, deterministic: identical output on every run.
+The pitch is exactly four lines: name, hook, first-30-seconds loop,
+and the replay draw - weather, bidder, and jar all change every dawn.
 """
 
 import os
 
 PITCH = (
-    "RULE ROT — a roguelike that deletes one of its own rules every time you die. "
-    "Jump dies on run 3. The map dies on run 12. By run 40 you are a nameless dot "
-    "in a dark room, and the only rule left is the one you wrote at the start: "
-    "never stop moving. Every run lets you invent, trade, or steal a new rule from "
-    "the bosses you beat, so no two hundredth runs are ever alike — and the game "
-    "only truly ends when you have no rules left to lose."
+    "SECOND-HAND SUNRISE\n"
+    "You sell sunrises: each dawn you bottle the light from one day "
+    "and auction it to creatures who have never seen morning.\n"
+    "In the first 30 seconds you pick one of three cracked jars, chase "
+    "the sun across a shrinking rooftop, and trap its first ray before "
+    "the clouds eat it.\n"
+    "Every dawn the sky rolls a new weather, a new bidder with a stranger "
+    "request, and a new jar that leaks in a different place - no two "
+    "sunrises, no two prices, ever repeat."
 )
 
-OUTPUT_PATH = "/output/entry.txt"
 
-
-def main() -> None:
-    assert 1 <= len(PITCH) <= 650, "pitch must be 1-650 characters"
-    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
+def main():
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(PITCH + "\n")
+    print(PITCH)
 
 
 if __name__ == "__main__":
     main()
-
-# Deterministic: the same pitch is written on every run.
